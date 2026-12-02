@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drylest.site/villas/demo/sitemap.xml
