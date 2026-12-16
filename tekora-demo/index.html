@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#270C14">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#270C14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121216'/%3E%3Crect x='8' y='6' width='10' height='20' rx='3' fill='white'/%3E%3Cpath d='M21 9h.5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H21' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Tekora | Phones, MacBooks and more in Colombo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="A mobile store design concept by Ashiq Umar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tekora, a phone store concept">
+<meta property="og:description" content="Change the iPhone colour, then pick your bank and months.">
+<meta property="og:url" content="https://drylest.com/tekora-demo/">
+<meta property="og:image" content="https://drylest.com/tekora-demo/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ip18-burgundy.webp" as="image" fetchpriority="high">
+<style>@font-face{font-family:"Mona";src:url(mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@property --g1{syntax:"<color>";inherits:true;initial-value:#9A5767}
+@property --g2{syntax:"<color>";inherits:true;initial-value:#54212F}
+@property --g3{syntax:"<color>";inherits:true;initial-value:#240B13}
+:root{
+  --ink:#121216;--coal:#17181C;--mist:#F4F4F7;--paper:#fff;--mute:#62636C;--line:#DEDEE4;--accent:#7A2E42;
+  --pad:20px;--r:26px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+body[data-hero=glacier]{--accent:#35598C}body[data-hero=silver]{--accent:#4D5058}body[data-hero=black]{--accent:#26272C}
+/* each iPhone finish lights its own studio */
+[data-tone=burgundy]{--g1:#A0606F;--g2:#58232F;--g3:#270C14;--fg:#fff;--soft:#F0D9DE;--btn:#fff;--btnfg:#270C14}
+[data-tone=glacier]{--g1:#F1F6FC;--g2:#BFD0E6;--g3:#8FA9CB;--fg:#101A2B;--soft:#27364E;--btn:#101A2B;--btnfg:#fff}
+[data-tone=silver]{--g1:#FFFFFF;--g2:#DDDEE3;--g3:#B9BBC4;--fg:#17181C;--soft:#3C3E46;--btn:#17181C;--btnfg:#fff}
+[data-tone=black]{--g1:#6D6F78;--g2:#2B2C31;--g3:#0D0D10;--fg:#fff;--soft:#D6D7DD;--btn:#fff;--btnfg:#121216}
+.lit{background:radial-gradient(ellipse 62% 74% at 50% 62%,var(--g1),var(--g2) 56%,var(--g3) 118%);color:var(--fg);transition:--g1 .7s var(--ease),--g2 .7s var(--ease),--g3 .7s var(--ease),color .4s}
+
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{font:400 16.5px/1.5 Mona,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+ul{list-style:none;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:600;margin-bottom:12px;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.lit :focus-visible,.coal :focus-visible,.foot :focus-visible{outline-color:currentColor}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-weight:620;font-stretch:110%;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(32px,4.3vw,60px)}
+.num{font-variant-numeric:lining-nums proportional-nums}
+.lede{color:var(--mute);font-size:clamp(16.5px,1.35vw,19px);max-width:46ch;text-wrap:pretty}
+.sec{padding-block:clamp(60px,8.2vw,120px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,2.8vw,40px)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .2s var(--ease),background-color .25s,color .25s,opacity .2s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--btn,var(--ink));color:var(--btnfg,#fff)}
+.btn-line{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 45%,transparent)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;transition:background-color .3s,color .3s}
+.top.solid{background:rgb(255 255 255/.86);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);color:var(--ink);box-shadow:0 1px 0 rgb(18 18 22/.08)}
+.top:not(.solid){color:var(--fg)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:680;font-stretch:118%;font-size:20px;letter-spacing:-.03em;flex:none}
+.logo svg{width:25px;height:28px}
+.nav{display:none;gap:30px;font-weight:500;font-size:15px;margin-inline:auto}
+.nav a{padding:10px 0;opacity:.82;transition:opacity .2s}.nav a:hover{opacity:1}
+.tools{margin-left:auto;display:flex;gap:2px;margin-right:-11px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ico svg{width:23px;height:23px}
+.badge{position:absolute;top:4px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:650;line-height:19px;text-align:center}
+.top:not(.solid) .badge{background:var(--fg);color:var(--g3)}
+
+/* hero */
+.hero{margin-top:-68px;padding-top:76px;overflow:clip;position:relative}
+.hero .wrap{display:grid;justify-items:center;text-align:center;padding-bottom:28px}
+.hero h1{font-size:clamp(46px,15.6vw,104px);line-height:.96;letter-spacing:-.055em;font-stretch:112%}
+.hero h1 span{display:block}
+main{background:var(--paper)}
+/* sized so both buttons clear the bottom of the visible screen, browser bars included */
+.hero-phone{position:relative;width:clamp(42vw,(100svh - 312px - 24vw)/1.2045,64vw);aspect-ratio:1198/1443;margin-top:-.4em;display:block}
+.hero-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
+.hero-phone img.on{opacity:1;filter:drop-shadow(0 34px 44px rgb(0 0 0/.34))}
+.hero-r{margin-top:20px;display:grid;justify-items:center;gap:14px}
+.finish{display:flex;align-items:center;gap:16px}
+.finish p{font-weight:600;min-width:5.2em;text-align:left;font-size:15.5px}
+.swatches{display:flex;gap:11px;flex-wrap:wrap}
+.sw{position:relative;width:30px;height:30px}
+.sw input{position:absolute;inset:-7px;width:44px;height:44px;opacity:0;margin:0;cursor:pointer}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.16),inset 0 2px 5px rgb(255 255 255/.35),0 0 0 1px rgb(255 255 255/.28);pointer-events:none;transition:box-shadow .2s}
+.sw input:checked+i{box-shadow:inset 0 0 0 1px rgb(0 0 0/.16),inset 0 2px 5px rgb(255 255 255/.35),0 0 0 3px var(--ring,var(--g2)),0 0 0 5px currentColor}
+.sw input:focus-visible+i{outline:3px solid currentColor;outline-offset:8px}
+.hero-price{line-height:1.35}
+.hero-price b{display:block;font-weight:620;font-stretch:108%;font-size:25px;letter-spacing:-.03em}
+.hero-price span{color:var(--soft);font-size:15.5px}
+.hero-l{margin-top:18px;width:100%}
+.hero-l>p{display:none}
+.hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-cta .btn{padding:0 12px}
+@media (prefers-reduced-motion:no-preference){
+  .land .hero-phone{animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+  .land .hero h1{animation:fade .9s .15s both}
+  .land .hero-l,.land .hero-r{animation:lift .8s var(--ease) .45s both}
+  @keyframes rise{from{transform:translateY(34%) scale(.94);opacity:0}}
+  @keyframes fade{from{opacity:0;transform:translateY(22px)}}
+  @keyframes lift{from{opacity:0;transform:translateY(16px)}}
+}
+
+/* categories */
+.cats{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(34vw,170px);gap:12px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+.rail::-webkit-scrollbar,.filters::-webkit-scrollbar,.deal-row::-webkit-scrollbar{display:none}
+.cat{display:grid;align-content:start;line-height:1.3;gap:11px;text-align:center;font-weight:560;font-size:15.5px}
+.cat div{aspect-ratio:1;border-radius:var(--r);background:var(--mist);position:relative;transition:background-color .3s}
+.cat img{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain;transition:transform .5s var(--ease)}
+.cat img.wide{inset:8%;width:84%;height:84%}
+.cat:hover img{transform:scale(1.06)}.cat:hover div{background:#EBEBF0}
+
+/* cards */
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.pic{border-radius:var(--r);background:#F2F2F5;aspect-ratio:1;position:relative;overflow:hidden}
+.pic img{position:absolute;left:14%;top:12%;width:72%;height:72%;object-fit:contain;transition:transform .6s var(--ease)}
+.pic img.wide{left:7%;width:86%;height:68%}
+.pic img.mul,.thumb img.mul,.stage img.mul{mix-blend-mode:multiply}
+.card:hover .pic img{transform:translateY(-1.5%) scale(1.035)}
+.txt{padding:15px 2px 0;flex:1;display:flex;flex-direction:column}
+.dots{display:flex;gap:6px;height:12px;margin-bottom:10px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.15)}
+.card h3{font-size:16.5px;font-weight:600;font-stretch:100%;letter-spacing:-.015em;line-height:1.25}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:6px;font-weight:600;line-height:1.35}
+.price s{font-weight:400;font-size:14.5px;color:var(--mute);white-space:nowrap}
+.per{font-size:14.5px;color:var(--mute);line-height:1.4}
+.save{position:absolute;left:14px;top:14px;background:#fff;color:var(--accent);font-size:14px;font-weight:620;padding:6px 13px;border-radius:99px;z-index:1;pointer-events:none}
+.add{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;z-index:2;transition:transform .25s var(--ease),background-color .2s,color .2s;box-shadow:0 2px 10px rgb(18 18 22/.1)}
+.add::before{content:"";position:absolute;inset:-3px}
+.add:hover{transform:scale(1.08);background:var(--ink);color:#fff}
+.add svg{width:20px;height:20px}
+.deal-row{display:grid;gap:14px;grid-auto-flow:column;grid-auto-columns:min(74vw,300px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+.deal-row .card{scroll-snap-align:start}
+.deal-row .pic{aspect-ratio:1/1.06}
+.deal-row .pic img,.deal-row .pic img.wide{top:17%;height:69%;left:13%;width:74%}
+
+/* spotlights */
+.spots{display:grid;gap:14px}
+.spot{position:relative;border-radius:32px;overflow:hidden;min-height:460px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.spot h3{font-size:clamp(32px,3.5vw,50px)}
+.spot p{margin-top:10px;font-size:17px;opacity:.82}
+.spot .btn{margin-top:20px;min-height:46px;padding:0 22px;font-size:15.5px}
+.spot img{position:absolute;z-index:-1;transition:transform .9s var(--ease)}
+.spot:hover img{transform:scale(1.025)}
+.spot-mac{background:linear-gradient(180deg,#EAF0FA,#B9CBEA)}
+.spot-mac img{width:112%;max-width:none;left:-6%;bottom:-9%}
+.spot-watch{background:radial-gradient(ellipse 70% 60% at 50% 78%,#5C5148,#26231F 62%,#151413);color:#fff;--btn:#fff;--btnfg:#151413}
+.spot-watch img{width:min(66%,330px);left:50%;translate:-50% 0;bottom:-34%}
+
+/* monthly */
+.coal{background:var(--coal);color:#fff;border-radius:32px;padding:34px 20px 24px;display:grid;gap:30px}
+.coal .lede{color:#B7B8C2;margin-top:14px}
+.coal .per{color:#B7B8C2}
+.ctl{display:grid;gap:26px;min-width:0}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.pick span{display:block;aspect-ratio:1;border-radius:18px;background:#24262C;position:relative;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s,background-color .2s}
+.pick img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
+.pick:hover span{background:#2E3038}
+.pick input:checked+span{box-shadow:inset 0 0 0 2px #fff;background:#2E3038}
+.pick input:focus-visible+span,.chip input:focus-visible+span,.box input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.chip span{min-height:44px;display:inline-flex;align-items:center;padding:0 17px;border-radius:99px;background:var(--mist);font-weight:530;font-size:15.5px;transition:background-color .2s,color .2s}
+.chip:hover span{background:#E8E8ED}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.months{display:grid;grid-template-columns:repeat(4,1fr);background:var(--mist);border-radius:99px;padding:4px}
+.months .chip span{width:100%;justify-content:center;background:none;padding:0 4px}
+.months .chip input:checked+span{background:#fff;color:var(--ink);font-weight:640;box-shadow:0 2px 8px rgb(18 18 22/.14)}
+.coal .chip span{background:#24262C}.coal .chip:hover span{background:#31333B}
+.coal .chip input:checked+span,.coal .months .chip input:checked+span{background:#fff;color:var(--ink)}
+.coal .months{background:#24262C}.coal .months .chip:not(:has(:checked)) span{background:none}
+.bill{border-radius:24px;background:#24262C;padding:24px 22px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.bill-pic{height:190px;position:relative}
+.bill-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgb(0 0 0/.4))}
+.bill h3{font-size:18px;font-weight:600;font-stretch:102%;letter-spacing:-.015em}
+.bill-big{font-size:clamp(38px,4.4vw,60px);font-weight:620;font-stretch:108%;letter-spacing:-.05em;line-height:1;margin-top:8px}
+.bill-big small{display:block;font-size:16px;font-weight:450;font-stretch:100%;letter-spacing:0;margin-top:8px;color:#B7B8C2;line-height:1.4}
+.bill dl{display:grid;border-top:1px solid #3B3D46;padding-top:8px}
+.bill dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0}
+.bill dt{color:#B7B8C2}.bill dd{margin:0;font-weight:600}
+
+/* shield */
+.shield{border-radius:32px;overflow:clip;display:grid;gap:6px;padding:44px 24px 12px}
+.shield h2{font-size:clamp(38px,6vw,84px);line-height:.97;letter-spacing:-.05em}
+.shield .lede{color:var(--soft);margin-top:16px}
+.fall{height:352px;position:relative}
+.fall img{position:absolute;width:150px;left:50%;top:22px;transform:translateX(-50%) rotate(24deg);opacity:0;transition:opacity .5s}
+.fall img.on{opacity:1;filter:drop-shadow(0 34px 40px rgb(0 0 0/.4))}
+.gives li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:15px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);font-size:16.5px;line-height:1.3}
+.gives b{font-size:22px;font-weight:620;font-stretch:106%;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+
+/* store */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad);max-width:calc(100% + var(--pad)*2)}
+.filters .chip{flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}
+.more{margin-top:44px;color:var(--mute)}
+.more a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* visit */
+.visit{background:var(--mist)}
+.visit .wrap{display:grid;gap:44px}
+.visit .lede{margin-top:14px}
+.room{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid #CFCFD7}
+.rooms>:last-child{border-bottom:1px solid #CFCFD7}
+.room h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.025em}
+.room p{color:var(--mute);margin-top:4px}
+.room .btn{min-height:44px;padding:0 19px;background:#fff;font-size:15px}
+.care{display:grid;gap:10px;margin-top:26px}
+.care a{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:20px;padding:18px 22px;font-weight:600;transition:background-color .2s,color .2s}
+.care a:hover{background:var(--ink);color:#fff}
+.care svg{width:20px;height:20px;flex:none}
+
+.foot{background:var(--paper);padding-block:48px calc(112px + env(safe-area-inset-bottom))}
+.foot-top{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.foot ul{display:flex;flex-wrap:wrap;gap:4px 26px}
+.foot li a{display:inline-block;padding:8px 0;color:var(--mute);font-weight:500}.foot li a:hover{color:var(--ink)}
+.foot :focus-visible{outline-color:var(--accent)}
+.note{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:92ch}
+
+/* product page */
+.pdp{padding-top:4px;padding-bottom:72px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:46px;font-weight:550;font-size:15.5px}
+.back svg{width:18px;height:18px}
+.pdp-grid{display:grid;gap:28px}.pdp-grid>*{min-width:0}
+.stage{border-radius:32px;position:relative;height:min(112vw,480px);overflow:hidden}
+.stage:not([data-tone]){background:#F2F2F5;color:var(--ink)}
+.stage img{position:absolute;left:10%;top:9%;width:80%;height:82%;object-fit:contain}
+.stage img.shadow{filter:drop-shadow(0 26px 34px rgb(0 0 0/.26))}
+.stage:has(.views) img{top:7%;height:calc(93% - 84px)}
+.views{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;background:rgb(255 255 255/.9);color:var(--ink);border-radius:99px;padding:4px}
+.views button{min-height:38px;padding:0 17px;border-radius:99px;font-size:14.5px;font-weight:570;white-space:nowrap}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff}
+.buy h1{font-size:clamp(34px,3.9vw,54px);letter-spacing:-.045em}
+.buy-price{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.buy-price strong{font-size:25px;font-weight:620;letter-spacing:-.03em}
+.buy-price s,.buy-price span{color:var(--mute)}
+.opt{margin-top:28px}
+.opt legend em{font-style:normal;font-weight:400;color:var(--mute);margin-left:7px}
+.opt .swatches{gap:16px;padding:5px}
+.opt .sw{width:36px;height:36px;--ring:#fff}
+.opts{display:grid;gap:9px}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.two{grid-template-columns:1fr 1fr}
+.box{position:relative}
+.box input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.box span{display:block;height:100%;border-radius:18px;padding:14px 15px;box-shadow:inset 0 0 0 1px #CFCFD7;line-height:1.35;font-size:14.5px;color:var(--mute);transition:box-shadow .15s}
+.box span b{display:block;font-size:16.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.box:hover span{box-shadow:inset 0 0 0 1px #8E8F99}
+.box input:checked+span{box-shadow:inset 0 0 0 2px var(--ink)}
+.plan{margin-top:10px;background:var(--mist);border-radius:22px;padding:18px;display:grid;gap:18px}
+.plan .months{background:#E7E7EC}
+.plan .chips .chip span{background:#fff;padding:0 14px;font-size:15px}
+.plan .chips .chip input:checked+span{background:var(--ink)}
+.plan-sum b{font-weight:640}
+.buy-cta{margin-top:26px;display:grid;gap:10px}
+.buy-cta .btn{width:100%;min-height:56px}
+.incl{margin-top:30px;border-top:1px solid var(--line)}
+.incl h2{font-size:18px;font-stretch:102%;font-weight:620;letter-spacing:-.02em;padding:20px 0 8px}
+.incl li{display:flex;gap:11px;padding:7px 0;line-height:1.4}
+.incl svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--accent)}
+.fine{font-size:14px;color:var(--mute);margin-top:12px}
+.specs{display:grid;gap:22px;padding-block:clamp(48px,7vw,104px)}
+.specs dl div{display:grid;grid-template-columns:minmax(100px,.32fr) 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.specs dt{font-weight:600}.specs dd{margin:0;color:#44454D;text-wrap:pretty}
+
+/* floating bars */
+.bar{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));z-index:30;background:rgb(255 255 255/.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:26px;box-shadow:0 10px 34px rgb(18 18 22/.18),inset 0 0 0 1px rgb(18 18 22/.06);transition:transform .4s var(--ease),visibility .4s;max-width:520px;margin-inline:auto}
+.bar.away{transform:translateY(150%);visibility:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs a,.tabs button{display:grid;justify-items:center;align-content:center;gap:3px;height:62px;font-size:12.5px;font-weight:560;position:relative}
+.tabs svg{width:22px;height:22px}
+.tabs .badge{left:calc(50% + 5px);right:auto;top:5px}
+.buybar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 9px 9px 20px}
+.buybar div{line-height:1.3;min-width:0}
+.buybar b{font-size:17.5px;font-weight:630;letter-spacing:-.025em;display:block}
+.buybar small{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.buybar .btn{min-height:48px;padding:0 22px}
+
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}
+dialog::backdrop{background:rgb(18 18 22/.46);backdrop-filter:blur(4px)}
+.sheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,460px);height:100dvh}
+.sheet[open]{display:flex;flex-direction:column}
+.find{margin:0;width:100vw;position:fixed;inset:0 0 auto;max-height:100dvh;overflow:auto;border-radius:0 0 32px 32px}
+.dl-head{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 10px 22px}
+.dl-head h2{font-size:27px}
+.lines{flex:1;overflow:auto;padding:0 22px}
+.line{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.line:first-child{border-top:0}
+.thumb{position:relative;width:84px;height:84px;border-radius:18px;background:#F2F2F5}
+.thumb img{position:absolute;inset:13%;width:74%;height:74%;object-fit:contain}
+.line h3{font-size:16.5px;font-weight:600;font-stretch:100%;letter-spacing:-.015em;line-height:1.3}
+.line p{font-size:14.5px;color:var(--mute)}
+.line-b{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:600}
+.qty{display:flex;align-items:center;background:var(--mist);border-radius:99px}
+.qty button{width:40px;height:40px;font-size:20px;line-height:1}.qty span{min-width:20px;text-align:center}
+.bag-foot{padding:20px 22px calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font-size:23px;font-weight:630;letter-spacing:-.03em}
+.empty{padding:20px 22px;display:grid;gap:18px;justify-items:start}
+.find-in{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.find-in svg{width:23px;height:23px;flex:none}
+.find-in input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:clamp(19px,2.4vw,27px);font-weight:500;letter-spacing:-.02em;height:76px}
+#q::-webkit-search-cancel-button{display:none}
+.hits{padding-block:16px 28px;display:grid;gap:2px}
+.hit{display:grid;grid-template-columns:62px 1fr auto;gap:15px;align-items:center;padding:8px;border-radius:20px;margin-inline:-8px}
+.hit:hover,.hit:focus-visible{background:var(--mist)}
+.hit .thumb{width:62px;height:62px;border-radius:15px}
+.hit b{font-weight:600;line-height:1.25}.hit span{color:var(--mute);font-size:15.5px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:13px 22px;border-radius:99px;font-weight:560;font-size:15.5px;z-index:40;pointer-events:none;transition:.3s var(--ease);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:no-preference){
+  .sheet[open]{animation:slide .45s var(--ease)}@keyframes slide{from{transform:translateX(100%)}}
+  .find[open]{animation:drop .4s var(--ease)}@keyframes drop{from{transform:translateY(-100%)}}
+  ::view-transition-group(phone){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media (max-width:719px){
+  .grid .pic{aspect-ratio:1/1.2}
+  .grid .pic img{left:12%;width:76%;top:8%;height:65%}.grid .pic img.wide{left:7%;width:86%}
+  .grid .add{width:38px;height:38px;right:8px;bottom:8px}
+}
+@media (max-width:719px) and (max-height:700px){
+  .hero h1{font-size:13.4vw}.hero-r{margin-top:12px;gap:8px}.hero-l{margin-top:12px}
+}
+@media (max-width:374px){
+  .box span{padding:12px 9px;font-size:13px}.box span b{font-size:15.5px}
+  .chip span{padding:0 13px;font-size:14.5px}
+  .plan{padding:14px}.opts{gap:7px}
+}
+@media (min-width:720px){
+  :root{--pad:32px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 18px}
+  .rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(6,1fr);overflow:visible}
+  .hero-phone{width:min(64vw,36svh,420px)}
+  .hero-l{width:auto}.hero-cta .btn{padding:0 30px}
+  .spots{grid-template-columns:1fr 1fr;gap:18px}.spot{min-height:540px;padding-top:46px}
+  .coal,.shield{padding:52px 44px}
+  .shield{grid-template-columns:1.2fr 1fr;align-items:center}
+  .shield>div:first-child{grid-column:1/-1}
+  .fall{height:380px}
+}
+@media (min-width:1000px){
+  :root{--pad:48px}
+  .nav{display:flex}.tools{margin-left:0}
+  .top .wrap{display:grid;grid-template-columns:1fr auto 1fr}.tools{justify-self:end}
+  .tabs{display:none}.bar:has(.tabs:not([hidden])){display:none}
+  .foot{padding-bottom:44px}
+  .hero{padding-top:88px}
+  .hero .wrap{grid-template-columns:1fr auto 1fr;text-align:left;padding-bottom:0;column-gap:24px}
+  .hero h1{grid-column:1/-1;font-size:min(9.3vw,146px);white-space:nowrap;text-align:center}
+  .hero h1 span{display:inline}
+  .hero-phone{width:min(43vw,68svh,700px);margin-top:clamp(-40px,-2.5vw,-20px);margin-bottom:-8.5%;grid-column:2;grid-row:2}
+  .hero-l,.hero-r{grid-row:2;align-self:end;padding-bottom:calc(8.5% + 60px)}
+  .hero-l{grid-column:1;justify-self:start;max-width:300px;margin:0;padding-bottom:64px}
+  .hero-l>p{display:block;font-size:clamp(17px,1.4vw,20px);line-height:1.42;margin-bottom:24px;text-wrap:pretty}
+  .hero-cta{display:flex;flex-wrap:wrap}.hero-cta .btn{padding:0 26px}
+  .hero-r{grid-column:3;justify-self:end;margin:0;justify-items:start;gap:22px;padding-bottom:64px}
+  .finish{display:grid;gap:12px}.hero-price b{font-size:30px}
+  .sw{width:34px;height:34px}
+  .deal-row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:2fr 1fr 1fr;overflow:visible;gap:32px 18px}
+  .deal-row .card:first-child{grid-row:1/3}
+  .deal-row .card:first-child .pic{flex:1;aspect-ratio:auto}.deal-row .card:first-child .txt{flex:none}
+  .deal-row .card:first-child h3{font-size:30px;font-weight:620;font-stretch:108%;letter-spacing:-.035em}
+  .deal-row .card:first-child .price{font-size:20px}.deal-row .card:first-child .per,.deal-row .card:first-child .price s{font-size:16px}
+  .deal-row .card:first-child .pic img{top:13%;height:76%}
+  .spot{min-height:620px}
+  .coal{grid-template-columns:1.25fr 1fr;gap:56px;padding:64px}
+  .coal>div:first-child{display:grid;gap:36px;align-content:space-between}
+  .bill{padding:32px}.bill-pic{height:auto;flex:1;min-height:250px}
+  .shield{grid-template-columns:1.35fr .85fr .95fr;gap:20px;padding:72px 64px}
+  .shield>div:first-child{grid-column:auto}
+  .fall{height:470px}.fall img{width:min(12.8vw,184px);top:50%;transform:translate(-58%,-50%) rotate(22deg)}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .visit .wrap{grid-template-columns:1fr 1.15fr;gap:80px}
+  .pdp-grid{grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}
+  .stage{position:sticky;top:84px;height:min(calc(100vh - 152px),780px)}
+  .specs{grid-template-columns:1fr 1.7fr;gap:64px}
+  .bar{max-width:none;margin:0;width:min(36vw,500px);left:auto;right:max(48px,calc((100vw - 1264px)/2));bottom:20px}
+  .toast{bottom:32px}
+}
+
+/* product tints, where the browser supports relative colour */
+@supports (color:oklch(from red l c h)){
+  .pic,.thumb{background:oklch(from var(--tint,#eee) .957 min(calc(c*.3),.015) h)}
+  .stage:not([data-tone]){background:oklch(from var(--tint,#eee) .95 min(calc(c*.34),.03) h)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#/" data-logo></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#/shop/phones">Phones</a><a href="#/shop/mac">MacBooks</a><a href="#/shop/watches">Watches</a><a href="#/shop/audio">Audio</a><a href="#/shop/cameras">Cameras</a><a href="#/deals">Offers</a><a href="#/repairs">Repairs</a>
+  </nav>
+  <div class="tools">
+    <button class="ico" data-open="find" data-i="search" aria-label="Search"></button>
+    <button class="ico" data-open="bag" data-i="bag" aria-label="Bag"><span class="badge num" data-count hidden></span></button>
+  </div>
+</div></header>
+
+<main id="home">
+  <section class="hero lit" id="hero" data-tone="burgundy"><div class="wrap">
+    <h1><span>iPhone 18</span> <span>Pro Max</span></h1>
+    <a class="hero-phone" id="hero-phone" href="#/p/iphone-18-pro-max" aria-label="See iPhone 18 Pro Max" style="view-transition-name:phone"></a>
+    <div class="hero-r">
+      <div class="finish"><p id="hero-finish" aria-live="polite"></p><div class="swatches" id="hero-sw" role="radiogroup" aria-label="Colour"></div></div>
+      <p class="hero-price num"><b id="hero-month"></b><span id="hero-terms"></span></p>
+    </div>
+    <div class="hero-l">
+      <p>Pay monthly with seven Sri Lankan banks. Break the screen and we'll replace it, twice.</p>
+      <div class="hero-cta"><a class="btn btn-main" href="#/p/iphone-18-pro-max">Choose yours</a><a class="btn btn-line" href="#/shop/phones">All phones</a></div>
+    </div>
+  </div></section>
+
+  <section class="sec cats" aria-label="Categories"><div class="wrap"><div class="rail" id="rail"></div></div></section>
+
+  <section class="sec" id="offers"><div class="wrap">
+    <div class="sec-head"><h2>Marked down now</h2></div>
+    <div class="deal-row" id="deals"></div>
+  </div></section>
+
+  <section aria-label="Featured"><div class="wrap spots">
+    <div class="spot spot-mac"><h3>MacBook Neo</h3><p class="num">A 13-inch MacBook for Rs.&nbsp;309,990</p><a class="btn btn-main" href="#/p/macbook-neo">See MacBook Neo</a><img id="spot-mac" alt=""></div>
+    <div class="spot spot-watch"><h3>Watch Ultra 4</h3><p>Titanium, and good to 100 metres</p><a class="btn btn-main" href="#/p/apple-watch-ultra-4">See Watch Ultra 4</a><img id="spot-watch" alt=""></div>
+  </div></section>
+
+  <section class="sec" id="pay"><div class="wrap"><div class="coal">
+    <div><div><h2>Split it over months. Pay no interest.</h2><p class="lede">Pick your bank once and every monthly price in the store updates.</p></div>
+      <div class="ctl" style="margin-top:30px">
+        <fieldset><legend>What are you buying?</legend><div class="picks" id="picks"></div></fieldset>
+        <fieldset><legend>Your bank card</legend><div class="chips" id="banks"></div></fieldset>
+        <fieldset><legend>Months to pay</legend><div class="months" id="months"></div></fieldset>
+      </div></div>
+    <div class="bill" aria-live="polite">
+      <div class="bill-pic"><img id="bill-pic" alt=""></div>
+      <div><h3 id="bill-name"></h3><p class="bill-big num"><span id="sum-month"></span><small id="sum-line"></small></p></div>
+      <dl class="num"><div><dt>Full price</dt><dd id="sum-full"></dd></div><div><dt>Interest</dt><dd>Rs.&nbsp;0</dd></div></dl>
+    </div>
+  </div></div></section>
+
+  <section><div class="wrap"><div class="shield lit" id="shield" data-tone="burgundy">
+    <div><h2>Drop it. We'll fix it. Twice.</h2><p class="lede">Shield Pro comes free with every iPhone 18 Pro and Pro Max.</p></div>
+    <div class="fall" id="fall"></div>
+    <ul class="gives"><li>Screen replacements<b>2</b></li><li>Back glass replacements<b>2</b></li><li>GNEXT warranty<b>2 years</b></li><li>Original adapter<b>20W</b></li><li>Dialog or Mobitel data<b>2TB</b></li></ul>
+  </div></div></section>
+
+  <section class="sec" id="shop"><div class="wrap">
+    <div class="sec-head"><h2>Shop the store</h2><div class="filters" id="cats" role="radiogroup" aria-label="Category"></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="more">Looking for something else? <a data-wa="Hi, I'm looking for " target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
+  </div></section>
+
+  <section class="sec visit" id="showrooms"><div class="wrap">
+    <div><h2>Hold it before you buy it</h2><p class="lede">Visit a showroom, or send us a message about a phone you already have.</p>
+      <div class="care" id="repairs">
+        <a data-wa="Hi, I'd like to book a repair." target="_blank" rel="noopener"><span>Book a repair</span><span data-i="arrow"></span></a>
+        <a data-wa="Hi, I'd like an update on my repair." target="_blank" rel="noopener"><span>Track a repair</span><span data-i="arrow"></span></a>
+        <a data-wa="Hi, I'd like to check my warranty." target="_blank" rel="noopener"><span>Check your warranty</span><span data-i="arrow"></span></a>
+      </div></div>
+    <div class="rooms">
+      <div class="room"><div><h3>Galle Road</h3><p>Colombo 4</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=86+Galle+Road+Colombo+4">Directions</a></div>
+      <div class="room"><div><h3>Liberty Plaza</h3><p>First floor, Colombo 3</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Liberty+Plaza+Colombo+3">Directions</a></div>
+      <div class="room"><div><h3>Marino Mall</h3><p>Ground floor, Colombo 3</p></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Marino+Mall+Colombo+3">Directions</a></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="product" hidden></main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-top"><a class="logo" href="#/" data-logo></a>
+  <ul><li><a href="#/shop/phones">Phones</a></li><li><a href="#/shop/mac">MacBooks</a></li><li><a href="#/shop/watches">Watches</a></li><li><a href="#/shop/audio">Audio</a></li><li><a href="#/pay">Pay monthly</a></li><li><a href="#/repairs">Repairs</a></li><li><a href="#/showrooms">Showrooms</a></li></ul></div>
+  <p class="note">Design concept by Ashiq Umar, with a placeholder name and logo. Prices marked * and instalment lengths are samples. Other prices are from 16 December 2026.</p>
+</div></footer>
+
+<div class="bar"><nav class="tabs" id="tabs" aria-label="Quick links">
+  <a href="#/shop/all" data-i="shop"><span>Shop</span></a>
+  <button data-open="find" data-i="search"><span>Search</span></button>
+  <a data-wa="Hi, I have a question." target="_blank" rel="noopener" data-i="wa"><span>WhatsApp</span></a>
+  <button data-open="bag" data-i="bag"><span>Bag</span><span class="badge num" data-count hidden></span></button>
+</nav><div class="buybar" id="buybar" hidden></div></div>
+
+<dialog class="sheet" id="bag" aria-label="Your bag"><div class="dl-head"><h2>Your bag</h2><button class="ico" data-close data-i="x" aria-label="Close bag"></button></div><div id="bag-body" style="display:contents"></div></dialog>
+<dialog class="find" id="find" aria-label="Search"><div class="wrap"><div class="find-in"><span data-i="search"></span><input id="q" type="search" placeholder="Search phones, watches, audio" aria-label="Search" autocomplete="off"><button class="ico" data-close data-i="x" aria-label="Close search"></button></div><div class="hits" id="hits"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>const IMG={"airpods5-1": "img/airpods5-1.webp", "back-black": "img/back-black.webp", "back-burgundy": "img/back-burgundy.webp", "back-glacier": "img/back-glacier.webp", "back-silver": "img/back-silver.webp", "buds4-0": "img/buds4-0.webp", "buds4-1": "img/buds4-1.webp", "flip7-0": "img/flip7-0.webp", "flip7-1": "img/flip7-1.webp", "fold8u-0": "img/fold8u-0.webp", "fold8u-1": "img/fold8u-1.webp", "gta-1": "img/gta-1.webp", "ip17-0": "img/ip17-0.webp", "ip17-1": "img/ip17-1.webp", "ip17-2": "img/ip17-2.webp", "ip18-black": "img/ip18-black.webp", "ip18-burgundy": "img/ip18-burgundy.webp", "ip18-glacier": "img/ip18-glacier.webp", "ip18-silver": "img/ip18-silver.webp", "magsafe-0": "img/magsafe-0.webp", "max2-0": "img/max2-0.webp", "max2-2": "img/max2-2.webp", "mba-0": "img/mba-0.webp", "mba-1": "img/mba-1.webp", "mba-2": "img/mba-2.webp", "mini5-0": "img/mini5-0.webp", "neo-0": "img/neo-0.webp", "neo-1": "img/neo-1.webp", "neo-2": "img/neo-2.webp", "note17-0": "img/note17-0.webp", "note17-1": "img/note17-1.webp", "note17-2": "img/note17-2.webp", "pocket4-1": "img/pocket4-1.webp", "ps5-0": "img/ps5-0.webp", "s26u-0": "img/s26u-0.webp", "s26u-1": "img/s26u-1.webp", "s26u-2": "img/s26u-2.webp", "series12-0": "img/series12-0.webp", "series12-1": "img/series12-1.webp", "shokz-0": "img/shokz-0.webp", "shokz-1": "img/shokz-1.webp", "ultra4-0": "img/ultra4-0.webp", "ultra4-1": "img/ultra4-1.webp", "watch9-0": "img/watch9-0.webp", "whoop-0": "img/whoop-0.webp"};
+/* Storefront concept. IMG is injected by build.py. */
+// BRAND is a placeholder. Set the real name and WhatsApp number (e.g. '9477...') here.
+const BRAND = 'Tekora';
+const WA = '';   // empty: WhatsApp opens its own contact picker, so nobody gets a test message
+const BANKS = ['Sampath', 'Seylan', 'HNB', 'BOC', 'Commercial', "People's", 'Nations Trust'];
+const MONTHS = [3, 6, 12, 24];          // sample terms, to be confirmed by the store
+const INSTALMENT_FROM = 30000;          // sample threshold
+
+const CATS = [['all', 'Everything'], ['phones', 'Phones'], ['mac', 'MacBooks'], ['watches', 'Watches'], ['audio', 'Audio'], ['cameras', 'Cameras and drones'], ['gaming', 'Gaming']];
+
+const P = [
+  { id: 'iphone-18-pro-max', name: 'iPhone 18 Pro Max', cat: 'phones', sample: true, price: 544900,
+    colors: [
+      { n: 'Burgundy', c: '#6A3440', tone: 'burgundy', img: 'ip18-burgundy', back: 'back-burgundy' },
+      { n: 'Glacier', c: '#B4C6DF', tone: 'glacier', img: 'ip18-glacier', back: 'back-glacier' },
+      { n: 'Silver', c: '#E6E6E4', tone: 'silver', img: 'ip18-silver', back: 'back-silver' },
+      { n: 'Black', c: '#26262A', tone: 'black', img: 'ip18-black', back: 'back-black' }],
+    storage: [['256GB', 544900], ['512GB', 619900], ['1TB', 719900]],
+    incl: ['Two screen replacements if you break it', 'Two back glass replacements', '2-year GNEXT warranty', 'Original 20W adapter', '2TB of Dialog or Mobitel data'],
+    specs: [['Display', '6.9-inch Super Retina XDR, adaptive refresh up to 120Hz, 3,000 nits peak outdoors'], ['Chip', 'A20 Pro with 6-core CPU and 7-core GPU'], ['Cameras', 'Three 48MP cameras: main with variable aperture, ultra wide, and 4x telephoto'], ['Front camera', '18MP Center Stage'], ['Body', 'Aluminium unibody, Ceramic Shield 2 front, 249 g'], ['Water resistance', 'IP68, up to 6 metres for 30 minutes']],
+    pair: ['airpods-5', 'magsafe-charger', 'apple-watch-series-12', 'apple-watch-ultra-4'] },
+  { id: 'galaxy-z-fold8-ultra', name: 'Galaxy Z Fold8 Ultra', sub: '12GB, 256GB', cat: 'phones', price: 684990, was: 728998,
+    colors: [{ n: 'Violet Shadow', c: '#3B2C3A', img: 'fold8u-0' }, { n: 'Graphite', c: '#4A4B52', img: 'fold8u-1' }],
+    specs: [['Display', 'Inner screen up to 3,000 nits with an anti-reflective coating and less visible crease'], ['Chip', 'Snapdragon 8 Elite Gen 5'], ['Battery', '5,000mAh, 45W wired and 20W wireless charging'], ['Main camera', '200MP wide']] },
+  { id: 'galaxy-s26-ultra', name: 'Galaxy S26 Ultra', cat: 'phones', price: 0,
+    colors: [{ n: 'Cobalt Violet', c: '#5F5C84', img: 's26u-2' }, { n: 'Sky Blue', c: '#CFE0EC', img: 's26u-0' }, { n: 'Black', c: '#33383B', img: 's26u-1' }],
+    specs: [['Display', '6.88-inch Dynamic AMOLED 2X, 120Hz'], ['Chip', 'Snapdragon 8 Elite Gen 5'], ['Cameras', '200MP, 50MP, 50MP and 10MP rear, 12MP front'], ['Battery', '5,000mAh'], ['Also', 'Privacy Display, Galaxy AI, Circle to Search']] },
+  { id: 'macbook-neo', name: 'MacBook Neo 13-inch', sub: '256GB', cat: 'mac', price: 309990, wide: true,
+    colors: [{ n: 'Indigo', c: '#4A5C86', img: 'neo-2' }, { n: 'Blush', c: '#F0C9CC', img: 'neo-1' }, { n: 'Citrus', c: '#DDE27A', img: 'neo-0' }],
+    specs: [['Chip', 'Apple A18 Pro'], ['Display', '13-inch Liquid Retina'], ['Memory', '8GB unified memory, 256GB storage'], ['Warranty', '1 year limited']] },
+  { id: 'iphone-17', name: 'iPhone 17', cat: 'phones', price: 0,
+    colors: [{ n: 'Lavender', c: '#D9C8EA', img: 'ip17-0' }, { n: 'Sage Green', c: '#A9BC8C', img: 'ip17-1' }, { n: 'Mist Blue', c: '#9DB5DA', img: 'ip17-2' }],
+    specs: [['Chip', 'A19'], ['Display', 'ProMotion, up to 120Hz'], ['Front glass', 'Ceramic Shield 2'], ['Warranty', 'Choose 1-year AppleCare or 2-year GNEXT']] },
+  { id: 'apple-watch-ultra-4', name: 'Apple Watch Ultra 4', cat: 'watches', price: 293490,
+    colors: [{ n: 'Natural', c: '#C9BCA6', img: 'ultra4-0' }, { n: 'Black', c: '#3A3A3A', img: 'ultra4-1' }],
+    specs: [['Case', 'Grade 5 titanium, 49 mm'], ['Display', 'Flat sapphire crystal, 3,000 nits peak'], ['Water resistance', '100 metres']] },
+  { id: 'airpods-5', name: 'AirPods 5', cat: 'audio', price: 61990, was: 69990, mul: true,
+    colors: [{ n: 'White', c: '#fff', img: 'airpods5-1' }],
+    specs: [['Battery', '22 hours'], ['Noise control', 'Active Noise Cancellation'], ['Also', 'Personalised Spatial Audio, Live Translation, Voice Isolation'], ['Warranty', '1-year AppleCare']] },
+  { id: 'redmi-note-17-pro-max', name: 'Redmi Note 17 Pro Max 5G', sub: '8GB, 256GB', cat: 'phones', price: 174990,
+    colors: [{ n: 'Sky Blue', c: '#BFDCF6', img: 'note17-0' }, { n: 'Purple', c: '#DCCBEA', img: 'note17-1' }, { n: 'Orange', c: '#F7C898', img: 'note17-2' }],
+    specs: [['Display', '6.83-inch 1.5K AMOLED, 120Hz, 3,500 nits peak'], ['Chip', 'Snapdragon 6s Gen 4'], ['Front glass', 'Gorilla Glass Victus 2'], ['Main camera', '50MP']] },
+  { id: 'osmo-pocket-4', name: 'DJI Osmo Pocket 4', cat: 'cameras', price: 199990, was: 214990,
+    colors: [{ n: 'Black', c: '#2b2b2b', img: 'pocket4-1' }],
+    specs: [['Sensor', '1-inch CMOS, f/2.0 lens'], ['Video', '4K, with slow motion up to 240fps'], ['Stabilisation', '3-axis mechanical gimbal'], ['Warranty', '6 months']] },
+  { id: 'macbook-air-m5', name: 'MacBook Air 13-inch M5', sub: '16GB, 512GB', cat: 'mac', price: 437990, wide: true,
+    colors: [{ n: 'Sky Blue', c: '#C9D8E2', img: 'mba-0' }, { n: 'Midnight', c: '#2C3442', img: 'mba-1' }, { n: 'Silver', c: '#DEDFE1', img: 'mba-2' }],
+    specs: [['Chip', 'Apple M5'], ['Display', '13.6-inch Liquid Retina'], ['Memory', '16GB unified memory, 512GB SSD'], ['Also', 'Touch ID, Apple Intelligence']] },
+  { id: 'airpods-max-2', name: 'AirPods Max 2', cat: 'audio', price: 179990,
+    colors: [{ n: 'Sky Blue', c: '#9DB4CC', img: 'max2-0' }, { n: 'Space Grey', c: '#4A4A4C', img: 'max2-2' }],
+    specs: [['Battery', '20 hours'], ['Noise control', 'Active Noise Cancellation'], ['Also', 'Adaptive EQ, Personalised Spatial Audio'], ['Warranty', '1 year, local and international']] },
+  { id: 'dji-mini-5-pro', name: 'DJI Mini 5 Pro', sub: 'Fly More Combo', cat: 'cameras', price: 378990, wide: true,
+    colors: [{ n: 'Grey', c: '#777', img: 'mini5-0' }],
+    incl: ['DJI RC 2 remote controller', 'Three Intelligent Flight Batteries', 'Two-way charging hub', 'ND filter set (8, 32, 128)', 'Shoulder bag and spare propellers'], inclTitle: 'In the box',
+    specs: [['Kit', 'Fly More Combo with DJI RC 2']] },
+  { id: 'apple-watch-series-12', name: 'Apple Watch Series 12', cat: 'watches', price: 169990,
+    colors: [{ n: 'Space Gray', c: '#6C6C70', img: 'series12-1' }, { n: 'Black', c: '#222', img: 'series12-0' }],
+    specs: [['Chip', 'S11'], ['Display', 'Retina LTPO3 OLED'], ['Battery', 'Up to 24 hours'], ['Health', 'Heart rate, SpO2, sleep and cycle tracking']] },
+  { id: 'playstation-5-slim', name: 'PlayStation 5 Slim', cat: 'gaming', price: 324490, was: 329990,
+    colors: [{ n: 'White', c: '#fff', img: 'ps5-0' }],
+    specs: [['Graphics', '4K'], ['Controller', 'DualSense with adaptive triggers and haptic feedback'], ['Warranty', '6 months']] },
+  { id: 'shokz-openrun-pro-2', name: 'Shokz OpenRun Pro 2', cat: 'audio', price: 58990, wide: true,
+    colors: [{ n: 'Orange', c: '#F07F3C', img: 'shokz-1' }, { n: 'Black', c: '#4B4F57', img: 'shokz-0' }],
+    specs: [['Fit', 'Open-ear, 10th-generation bone conduction'], ['Battery', 'Up to 12 hours; 5 minutes of charging gives 2.5 hours'], ['Water resistance', 'IP55']] },
+  { id: 'galaxy-watch-9', name: 'Galaxy Watch 9', cat: 'watches', price: 128990,
+    colors: [{ n: 'Graphite', c: '#3A3F48', img: 'watch9-0' }],
+    specs: [['Display', '1.3-inch Super AMOLED'], ['Battery', 'Up to 40 hours with always-on display off'], ['Connectivity', 'GPS, NFC, Bluetooth 6.0']] },
+  { id: 'jbl-flip-7', name: 'JBL Flip 7', cat: 'audio', price: 37990, was: 42990,
+    colors: [{ n: 'Blue', c: '#3D5680', img: 'flip7-1' }, { n: 'Black', c: '#222', img: 'flip7-0' }],
+    specs: [['Playtime', 'Up to 14 hours, plus 2 with Playtime Boost'], ['Pairing', 'Auracast for stereo and multi-speaker'], ['Warranty', '6 months']] },
+  { id: 'gta-vi', name: 'Grand Theft Auto VI', sub: 'PS5, Standard Edition', cat: 'gaming', price: 33990, was: 36990,
+    colors: [{ n: 'PS5', c: '#222', img: 'gta-1' }], specs: [['Platform', 'PlayStation 5'], ['Edition', 'Standard']] },
+  { id: 'whoop-peak-5', name: 'WHOOP Peak 5.0', cat: 'watches', price: 92990, was: 114990,
+    colors: [{ n: 'Black', c: '#222', img: 'whoop-0' }],
+    specs: [['Display', 'None, so nothing distracts you'], ['Battery', 'Up to 14 days'], ['Tracks', 'Sleep stages, resting heart rate, calories and steps'], ['Works with', 'iPhone and Android']] },
+  { id: 'galaxy-buds4-pro', name: 'Galaxy Buds4 Pro', cat: 'audio', price: 71990,
+    colors: [{ n: 'Black', c: '#33363D', img: 'buds4-1' }, { n: 'White', c: '#F4F4F4', img: 'buds4-0' }],
+    specs: [['Battery', '30 hours'], ['Noise control', 'Active Noise Cancellation'], ['Connectivity', 'Bluetooth 6.1'], ['Also', 'Super Clear Call, Galaxy AI']] },
+  { id: 'magsafe-charger', name: 'MagSafe Charger', cat: 'accessories', price: 18490, was: 22990,
+    colors: [{ n: 'White', c: '#fff', img: 'magsafe-0' }], specs: [['Power', 'Up to 15W wireless'], ['Cable', 'Built-in USB-C']] },
+];
+const DEALS = ['galaxy-z-fold8-ultra', 'airpods-5', 'osmo-pocket-4', 'jbl-flip-7', 'whoop-peak-5'];
+const by = id => P.find(p => p.id === id);
+const HERO = P[0];
+
+/* ---------- state ---------- */
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('shop-' + k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem('shop-' + k, JSON.stringify(v)) } catch {} } };
+const S = { bank: store.get('bank', BANKS[0]), months: store.get('months', 12), bag: store.get('bag', []), cat: 'all', color: {}, size: {}, pay: 'monthly', view: 'pair', calc: 'iphone-18-pro-max' };
+if (!BANKS.includes(S.bank)) S.bank = BANKS[0];
+if (!MONTHS.includes(S.months)) S.months = 12;
+S.bag = S.bag.filter(l => by(l.id));
+
+/* ---------- helpers ---------- */
+const $ = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const n = v => Math.round(v).toLocaleString('en-LK');
+const rs = v => 'Rs. ' + n(v);
+const monthly = v => Math.round(v / S.months);
+const colorOf = p => p.colors[S.color[p.id] || 0];
+const priceOf = (p, size = S.size[p.id] || 0) => p.storage ? p.storage[size][1] : p.price;
+const star = p => p.sample ? '*' : '';
+const bankCard = () => S.bank === 'Nations Trust' ? 'Nations Trust Bank card' : S.bank === "People's" ? "People's Bank card" : S.bank + (S.bank === 'Commercial' ? ' Bank' : '') + ' card';
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ic = {
+  search: '<path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4.5 4.5"/>', bag: '<path d="M5 8h14l1 12H4L5 8Zm4 2V7a3 3 0 0 1 6 0v3"/>', plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  left: '<path d="m14 6-6 6 6 6"/>', arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>', tick: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', shop: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6H3Zm6 10v-5h6v5"/>',
+  wa: '<path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.500Z"/><path d="M9.200 8.300c-.9.700-.8 2.200 1.200 4.400s3.700 2.700 4.600 1.700l.3-1-1.900-1-1 .8c-.9-.4-1.700-1.200-2.100-2.100l.7-.9-.8-2-1 .1Z" fill="currentColor" stroke="none"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+$$('[data-wa]').forEach(e => e.href = waLink(e.dataset.wa));
+$$('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
+$$('[data-logo]').forEach(e => e.innerHTML = `<svg viewBox="0 0 25 28" fill="none" aria-hidden="true"><rect x="1.2" y="1.200" width="14" height="25.600" rx="4.200" fill="currentColor"/><path d="M18.500 4.200h1.300a4 4 0 0 1 4 4v11.600a4 4 0 0 1-4 4h-1.300" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>${BRAND}`);
+const pic = (p, c = colorOf(p), cls = '') => `<img class="${cls} ${p.wide ? 'wide' : ''} ${p.mul ? 'mul' : ''}" src="${IMG[c.img]}" alt="">`;
+
+/* ---------- cards ---------- */
+function priceHTML(p) {
+  if (!p.price) return `<p class="price">Ask for today's price</p>`;
+  const v = priceOf(p, 0);
+  return `<p class="price num"><span>${p.storage ? 'From ' : ''}${rs(v)}${star(p)}</span>${p.was ? ` <s><span class="sr">Was </span>${rs(p.was)}</s>` : ''}</p>` +
+    (v >= INSTALMENT_FROM ? `<p class="per num"><span data-per="${v}">${rs(monthly(v))}</span> a month</p>` : '');
+}
+const card = (p, deal) => `<article class="card">
+  ${deal && p.was ? `<span class="save num">Save ${rs(p.was - p.price)}</span>` : ''}
+  <div class="pic" style="--tint:${p.colors[0].c}">${pic(p, p.colors[0])}${p.price ? `<button class="add" data-add="${p.id}" aria-label="Add ${p.name} to bag">${icon('plus')}</button>` : ''}</div>
+  <div class="txt">${deal ? '' : `<div class="dots" aria-hidden="true">${p.colors.length > 1 ? p.colors.map(c => `<i style="--c:${c.c}"></i>`).join('') : ''}</div>`}<h3><a href="#/p/${p.id}">${p.name}</a></h3>${priceHTML(p)}</div></article>`;
+
+const chips = (name, list, cur, label = x => x) => list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" ${v == cur ? 'checked' : ''}><span>${label(v)}</span></label>`).join('');
+const swatches = (p, name) => p.colors.map((c, i) => `<label class="sw" title="${c.n}"><input type="radio" name="${name}" value="${i}" aria-label="${c.n}" ${i === (S.color[p.id] || 0) ? 'checked' : ''}><i style="--c:${c.c}"></i></label>`).join('');
+
+/* ---------- home ---------- */
+$('#hero-phone').innerHTML = HERO.colors.map(c => `<img src="${IMG[c.img]}" alt="">`).join('');
+$('#fall').innerHTML = HERO.colors.map(c => `<img src="${IMG[c.back]}" alt="">`).join('');
+$('#rail').innerHTML = [['phones', 'back-glacier'], ['mac', 'neo-2', 1], ['watches', 'series12-1'], ['audio', 'max2-0'], ['cameras', 'mini5-0', 1], ['gaming', 'ps5-0']].map(([c, i, w]) => `<a class="cat" href="#/shop/${c}"><div><img class="${w ? 'wide' : ''}" src="${IMG[i]}" alt=""></div>${CATS.find(x => x[0] === c)[1]}</a>`).join('');
+$('#spot-mac').src = IMG['neo-2']; $('#spot-watch').src = IMG['ultra4-0'];
+const CALC = ['iphone-18-pro-max', 'galaxy-z-fold8-ultra', 'macbook-air-m5', 'playstation-5-slim'];
+$('#picks').innerHTML = CALC.map((id, i) => `<label class="pick"><input type="radio" name="calc" value="${id}" aria-label="${by(id).name}" ${i ? '' : 'checked'}><span><img src="${IMG[by(id).colors[0].img]}" alt=""></span></label>`).join('');
+$('#hero-sw').innerHTML = swatches(HERO, 'hero-color');
+$('#banks').innerHTML = chips('bank', BANKS, S.bank);
+$('#months').innerHTML = chips('months', MONTHS, S.months, v => `${v} <span class="sr">months</span>`);
+$('#deals').innerHTML = DEALS.map(id => card(by(id), true)).join('');
+$('#cats').innerHTML = chips('cat', CATS.map(c => c[0]), S.cat, v => CATS.find(c => c[0] === v)[1]);
+
+function drawGrid() {
+  $('#grid').innerHTML = P.filter(p => S.cat === 'all' ? p.cat !== 'accessories' : p.cat === S.cat).map(p => card(p)).join('');
+  const r = $(`#cats input[value="${S.cat}"]`); if (r) r.checked = true;
+}
+function drawHero() {
+  const i = S.color[HERO.id] || 0, c = HERO.colors[i];
+  document.body.dataset.hero = c.tone;
+  $('#hero').dataset.tone = c.tone;
+  $('#shield').dataset.tone = c.tone;
+  $$('#hero-phone img').forEach((e, k) => e.classList.toggle('on', k === i));
+  $$('#fall img').forEach((e, k) => e.classList.toggle('on', k === i));
+  $('#hero-finish').textContent = c.n;
+  const r = $(`input[name="hero-color"][value="${i}"]`); if (r) r.checked = true;
+  tone();
+}
+function drawPay() {
+  $$('[data-per]').forEach(e => e.textContent = rs(monthly(+e.dataset.per)));
+  const p = by(S.calc), v = priceOf(p, 0);
+  $('#hero-month').textContent = rs(monthly(HERO.price));
+  $('#hero-terms').textContent = `a month* for ${S.months} months, 0% interest`;
+  $('#bill-pic').src = IMG[p.colors[0].img];
+  $('#bill-name').textContent = p.name;
+  $('#sum-month').textContent = rs(monthly(v));
+  $('#sum-line').textContent = `a month for ${S.months} months on your ${bankCard()}`;
+  $('#sum-full').textContent = rs(v) + star(p);
+  $$('input[name=bank],input[name=pbank]').forEach(e => e.checked = e.value === S.bank);
+  $$('input[name=months],input[name=pmonths]').forEach(e => e.checked = +e.value === S.months);
+  store.set('bank', S.bank); store.set('months', S.months);
+}
+
+/* ---------- product page ---------- */
+let cur = null;
+function drawProduct() {
+  const p = cur, c = colorOf(p), v = priceOf(p), inst = v >= INSTALMENT_FROM, hero = p === HERO;
+  const el = $('#product');
+  el.innerHTML = `<div class="wrap pdp">
+    <a class="back" href="#/shop/${CATS.some(x => x[0] === p.cat) ? p.cat : 'all'}">${icon('left')}${(CATS.find(x => x[0] === p.cat) || ['', 'Shop'])[1]}</a>
+    <div class="pdp-grid">
+      <div class="stage lit" id="stage"></div>
+      <div class="buy">
+        <h1>${p.name}</h1>
+        <div class="buy-price num" id="buy-price"></div>
+        ${p.colors.length > 1 ? `<fieldset class="opt"><legend>Colour<em id="cname">${c.n}</em></legend><div class="swatches">${swatches(p, 'pcolor')}</div></fieldset>` : ''}
+        ${p.storage ? `<fieldset class="opt"><legend>Storage</legend><div class="opts three">${p.storage.map((s, i) => `<label class="box"><input type="radio" name="psize" value="${i}" ${i === (S.size[p.id] || 0) ? 'checked' : ''}><span class="num"><b>${s[0]}</b>${rs(s[1])}${star(p)}</span></label>`).join('')}</div></fieldset>` : ''}
+        ${inst ? `<fieldset class="opt"><legend>How would you like to pay?</legend><div class="opts two" id="payhow"></div>
+          <div class="plan" id="plan"><fieldset><legend>Your bank card</legend><div class="chips">${chips('pbank', BANKS, S.bank)}</div></fieldset>
+          <fieldset><legend>Months</legend><div class="months">${chips('pmonths', MONTHS, S.months, x => `${x} <span class="sr">months</span>`)}</div></fieldset><p class="plan-sum num" id="plan-sum"></p></div></fieldset>` : ''}
+        <div class="buy-cta" id="cta">${v ? `<button class="btn btn-main" data-buy>Add to bag</button>` : ''}
+          <a class="btn ${v ? 'btn-line' : 'btn-main'}" id="ask" target="_blank" rel="noopener">${icon('wa')}${v ? 'Ask on WhatsApp' : "Get today's price on WhatsApp"}</a></div>
+        ${p.incl ? `<section class="incl"><h2>${p.inclTitle || 'Included at no extra cost'}</h2><ul>${p.incl.map(t => `<li>${icon('tick')}${t}</li>`).join('')}</ul>${hero ? '<p class="fine">Terms and conditions apply.</p>' : ''}</section>` : ''}
+        <section class="incl"><h2>See it in person first</h2><ul><li>${icon('shop')}Galle Road, Liberty Plaza or Marino Mall</li></ul></section>
+        ${p.sample || inst ? `<p class="fine">${p.sample ? '* Sample price for this concept. ' : ''}${inst ? 'Instalment lengths are samples.' : ''}</p>` : ''}
+      </div></div>
+    <section class="specs"><h2>The details</h2><dl>${(p.sub ? [['Version', p.sub]] : []).concat(p.specs).map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl></section>
+    <section><div class="sec-head"><h2>${p.pair ? 'Goes well with it' : 'More to look at'}</h2></div><div class="grid">${(p.pair ? p.pair.map(by) : P.filter(x => x !== p && x.cat === p.cat).concat(P.filter(x => x.cat !== p.cat)).slice(0, 4)).map(x => card(x)).join('')}</div></section>
+  </div>`;
+  updateProduct();
+  // the bottom bar steps in only while the main button is off screen
+  io.disconnect(); io.observe($('#cta'));
+}
+// the floating bar steps aside while the main buttons are on screen
+let buySeen = false, ctaSeen = false;
+const syncBar = () => $('.bar').classList.toggle('away', cur ? buySeen : ctaSeen);
+const io = new IntersectionObserver(([e]) => { buySeen = e.isIntersecting; syncBar() });
+new IntersectionObserver(([e]) => { ctaSeen = e.isIntersecting; syncBar() }).observe($('.hero-cta'));
+function updateProduct() {
+  const p = cur, c = colorOf(p), v = priceOf(p), size = p.storage ? p.storage[S.size[p.id] || 0][0] : '', inst = v >= INSTALMENT_FROM;
+  const st = $('#stage'), useBack = c.back && S.view === 'back';
+  st.style.setProperty('--tint', c.c); st.classList.toggle('lit', !!c.tone); if (c.tone) st.dataset.tone = c.tone; else delete st.dataset.tone;
+  st.innerHTML = `<img class="main ${p.mul ? 'mul' : 'shadow'}" ${p === HERO ? 'style="view-transition-name:phone"' : ''} src="${IMG[useBack ? c.back : c.img]}" alt="${p.name}${p.colors.length > 1 ? ' in ' + c.n : ''}">` +
+    (c.back ? `<div class="views"><button data-view="pair" aria-pressed="${!useBack}">Front and back</button><button data-view="back" aria-pressed="${useBack}">Back</button></div>` : '');
+  if ($('#cname')) $('#cname').textContent = c.n;
+  $('#buy-price').innerHTML = v ? `<strong>${rs(v)}${star(p)}</strong>${p.was ? `<s>${rs(p.was)}</s>` : ''}${inst ? `<span>or ${rs(monthly(v))} a month at 0%</span>` : ''}` : `<span>Message us and we'll send you today's price.</span>`;
+  if (inst) {
+    $('#payhow').innerHTML = [['monthly', 'Monthly, 0% interest', rs(monthly(v)) + ' × ' + S.months], ['full', 'In full', rs(v) + star(p)]].map(o => `<label class="box"><input type="radio" name="phow" value="${o[0]}" ${S.pay === o[0] ? 'checked' : ''}><span class="num"><b>${o[1]}</b>${o[2]}</span></label>`).join('');
+    $('#plan').hidden = S.pay !== 'monthly';
+    $('#plan-sum').innerHTML = `<b>${rs(monthly(v))}</b> a month for ${S.months} months on your ${bankCard()}. No interest.`;
+  }
+  const what = p.name + (size ? `, ${size}` : '') + (p.colors.length > 1 ? `, in ${c.n}` : '');
+  $('#ask').href = waLink(`Hi, I'm interested in the ${what}.` + (inst && S.pay === 'monthly' ? ` I'd like to pay over ${S.months} months with my ${bankCard()}.` : '') + (v ? ' Is it in stock?' : " What's today's price?"));
+  $('#buybar').innerHTML = v ? `<div class="num"><b>${rs(v)}${star(p)}</b><small>${inst ? `or ${rs(monthly(v))} a month` : p.name}</small></div><button class="btn btn-main" data-buy>Add to bag</button>` : `<div><b>Today's price</b><small>We reply on WhatsApp</small></div><a class="btn btn-main" href="${$('#ask').href}" target="_blank" rel="noopener">Ask now</a>`;
+}
+
+/* ---------- bag ---------- */
+function add(p, color = p.colors[0].n, size = p.storage ? p.storage[0][0] : '', quiet) {
+  const key = [p.id, color, size].join('|'), l = S.bag.find(x => x.key === key);
+  l ? l.q++ : S.bag.push({ key, id: p.id, color, size, q: 1 });
+  drawBag(); if (!quiet) toast(`${p.name} added to bag`);
+}
+const linePrice = l => { const p = by(l.id); return p.storage ? p.storage.find(s => s[0] === l.size)[1] : p.price };
+function drawBag() {
+  store.set('bag', S.bag);
+  const q = S.bag.reduce((a, l) => a + l.q, 0), t = S.bag.reduce((a, l) => a + l.q * linePrice(l), 0);
+  $$('[data-count]').forEach(e => { e.textContent = q; e.hidden = !q });
+  $$('[data-open=bag]').forEach(e => e.setAttribute('aria-label', q ? `Bag, ${q} item${q > 1 ? 's' : ''}` : 'Bag'));
+  $('#bag-body').innerHTML = !q ? `<div class="empty"><p class="lede">Your bag is empty. Start with what's marked down right now.</p><a class="btn btn-main" href="#/deals" data-close>See offers</a></div>` :
+    `<div class="lines">${S.bag.map((l, i) => { const p = by(l.id), c = p.colors.find(x => x.n === l.color) || p.colors[0];
+      return `<div class="line"><div class="thumb" style="--tint:${c.c}">${pic(p, c)}</div><div><h3>${p.name}</h3><p>${[l.size, p.colors.length > 1 ? l.color : p.sub || ''].filter(Boolean).join(', ')}</p><div class="line-b num"><span>${rs(linePrice(l) * l.q)}${star(p)}</span><div class="qty"><button data-q="-1" data-l="${i}" aria-label="${l.q > 1 ? 'One fewer' : 'Remove'} ${p.name}">−</button><span>${l.q}</span><button data-q="1" data-l="${i}" aria-label="One more ${p.name}">+</button></div></div></div></div>` }).join('')}</div>
+    <div class="bag-foot num"><div class="tot"><span>Total</span><b>${rs(t)}</b></div>${t >= INSTALMENT_FROM ? `<p class="per">or ${rs(monthly(t))} a month for ${S.months} months on your ${bankCard()}</p>` : ''}
+    <a class="btn btn-main" target="_blank" rel="noopener" href="${waLink(`Hi, I'd like to order:\n` + S.bag.map(l => `${l.q} x ${by(l.id).name}${l.size ? ', ' + l.size : ''}${by(l.id).colors.length > 1 ? ', ' + l.color : ''}`).join('\n') + `\nTotal: Rs. ${n(t)}`)}">${icon('wa')}Order on WhatsApp</a></div>`;
+}
+
+/* ---------- search ---------- */
+function drawHits() {
+  const q = $('#q').value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hit = p => { const t = [p.name, p.sub, p.cat, (CATS.find(c => c[0] === p.cat) || [])[1], /iphone|macbook|airpods|apple|magsafe/i.test(p.name) ? 'apple' : '', /galaxy/i.test(p.name) ? 'samsung' : '', /redmi/i.test(p.name) ? 'xiaomi' : ''].join(' ').toLowerCase(); return words.every(w => t.includes(w)) };
+  const r = q ? P.filter(hit) : ['iphone-18-pro-max', 'galaxy-s26-ultra', 'macbook-neo', 'airpods-5'].map(by);
+  $('#hits').innerHTML = (q ? '' : '<p class="per">Popular right now</p>') + (r.length ? r.slice(0, 7).map(p => `<a class="hit" href="#/p/${p.id}" data-close><div class="thumb" style="--tint:${p.colors[0].c}">${pic(p, p.colors[0])}</div><b>${p.name}</b><span class="num">${p.price ? rs(p.price) + star(p) : 'Ask'}</span></a>`).join('') :
+    `<p class="lede" style="padding:12px 0">Nothing here matches “${q.replace(/[<>&"]/g, '')}”. Ask us on WhatsApp and we'll check the showrooms.</p><p><a class="btn btn-main" target="_blank" rel="noopener" href="${waLink(`Hi, do you have ${q}?`)}">${icon('wa')}Ask on WhatsApp</a></p>`);
+}
+
+/* ---------- chrome ---------- */
+let tt; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2200) }
+function tone() { const home = !$('#home').hidden; $('.top').dataset.tone = home ? document.body.dataset.hero : ''; $('.top').classList.toggle('solid', !home || scrollY > 12);
+  // phone browsers tint their own bars from these
+  const c = home && scrollY <= 12 ? { burgundy: '#270C14', glacier: '#8FA9CB', silver: '#B9BBC4', black: '#0D0D10' }[document.body.dataset.hero] : '#ffffff';
+  $('meta[name=theme-color]').content = c; document.documentElement.style.backgroundColor = document.body.style.backgroundColor = c }
+addEventListener('scroll', tone, { passive: true });
+
+const SECTIONS = { pay: '#pay', deals: '#offers', showrooms: '#showrooms', repairs: '#repairs', shop: '#shop' };
+function route(first) {
+  const [, a = '', b] = location.hash.split('/');
+  const go = () => {
+    const isP = a === 'p' && by(b);
+    $('#home').hidden = !!isP; $('#product').hidden = !isP; $('#tabs').hidden = !!isP; $('#buybar').hidden = !isP;
+    if (isP) { cur = isP; S.view = 'pair'; drawProduct(); scrollTo(0, 0); document.title = `${isP.name} | ${BRAND}` }
+    else { cur = null; io.disconnect(); buySeen = false; syncBar(); document.title = `${BRAND} | Phones, MacBooks and more in Colombo`; drawHero(); if (a === 'shop') { S.cat = CATS.some(c => c[0] === b) ? b : 'all'; drawGrid() }
+      const t = SECTIONS[a] && $(SECTIONS[a]); t ? t.scrollIntoView({ block: 'start' }) : scrollTo(0, 0) }
+    tone();
+  };
+  const was = $('#home').hidden ? 'p' : 'h', will = a === 'p' ? 'p' : 'h';
+  if (!first && was !== will && document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.startViewTransition(go); else go();
+}
+addEventListener('hashchange', () => route());
+
+document.addEventListener('change', e => {
+  const { name, value } = e.target;
+  if (name === 'hero-color') { S.color[HERO.id] = +value; drawHero() }
+  if (name === 'bank' || name === 'pbank') S.bank = value;
+  if (name === 'months' || name === 'pmonths') S.months = +value;
+  if (/^p?(bank|months)$/.test(name)) { drawPay(); drawBag(); if (cur) updateProduct() }
+  if (name === 'calc') { S.calc = value; drawPay() }
+  if (name === 'cat') { S.cat = value; drawGrid() }
+  if (name === 'pcolor') { S.color[cur.id] = +value; updateProduct() }
+  if (name === 'psize') { S.size[cur.id] = +value; updateProduct() }
+  if (name === 'phow') { S.pay = value; updateProduct(); $(`input[name=phow][value=${value}]`).focus() }
+});
+document.addEventListener('click', e => {
+  const t = s => e.target.closest(s); let x;
+  if (x = t('[data-add]')) { e.preventDefault(); const p = by(x.dataset.add); add(p) }
+  else if (t('[data-buy]')) { add(cur, colorOf(cur).n, cur.storage ? cur.storage[S.size[cur.id] || 0][0] : '', true); $('#bag').showModal() }
+  else if (x = t('[data-view]')) { S.view = x.dataset.view; updateProduct(); $(`[data-view=${S.view}]`).focus() }
+  else if (x = t('[data-q]')) { const l = S.bag[+x.dataset.l]; l.q += +x.dataset.q; if (l.q < 1) S.bag.splice(+x.dataset.l, 1); drawBag() }
+  else if (x = t('[data-open]')) { const d = $('#' + x.dataset.open); d.showModal(); if (x.dataset.open === 'find') { $('#q').value = ''; drawHits(); $('#q').focus() } }
+  if (t('[data-close]') || e.target.matches('dialog')) $$('dialog[open]').forEach(d => d.close());
+  if ((x = t('a[href^="#/"]')) && x.getAttribute('href') === location.hash) route();
+});
+$('#q').addEventListener('input', drawHits);
+
+drawGrid(); drawPay(); drawBag(); route(true);
+// entrance plays only when the page is actually on screen, so content never waits on it
+if (document.visibilityState === 'visible' && !location.hash) { document.body.classList.add('land'); setTimeout(() => document.body.classList.remove('land'), 1600) }
+</script>
+</body>
+</html>
